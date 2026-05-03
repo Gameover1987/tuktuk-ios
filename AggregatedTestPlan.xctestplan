@@ -1,0 +1,25 @@
+{
+  "configurations" : [
+    {
+      "id" : "8642D446-B6A0-4D9D-868D-180D69B40A46",
+      "name" : "Configuration",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "language" : "ru",
+    "region" : "RU"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "TukTukMainTests",
+        "name" : "TukTukMainTests"
+      }
+    }
+  ],
+  "version" : 1
+}

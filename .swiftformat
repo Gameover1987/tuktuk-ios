@@ -1,0 +1,85 @@
+# rules
+
+--enable anyObjectProtocol
+--enable blankLinesAroundMark
+--enable blankLinesAtEndOfScope
+--enable blankLinesBetweenImports
+--enable blankLinesBetweenScopes
+--enable braces
+--enable consecutiveBlankLines
+--enable consecutiveSpaces
+--enable duplicateImports
+--enable elseOnSameLine
+--enable emptyBraces
+--enable hoistPatternLet
+--enable indent
+--enable initCoderUnavailable
+--enable isEmpty
+--enable leadingDelimiters
+--enable modifierOrder
+--enable preferKeyPath
+--enable redundantBackticks
+--enable redundantBreak
+--enable redundantExtensionACL
+--enable redundantInit
+--enable redundantLet
+--enable redundantNilInit
+--enable redundantParens
+--enable redundantReturn
+--enable sortedImports
+--enable spaceAroundBraces
+--enable spaceAroundBrackets
+--enable spaceAroundComments
+--enable spaceAroundGenerics
+--enable spaceAroundOperators
+--enable spaceAroundParens
+--enable trailingClosures
+--enable trailingCommas
+--enable typeSugar
+--enable unusedArguments
+--enable wrapEnumCases
+--enable wrapArguments
+
+--enable markTypes
+--enable organizeDeclarations
+--enable fileHeader
+
+--disable wrapMultilineStatementBraces
+--disable linebreaks
+
+
+# format options
+
+--groupedextension "MARK: - %c"
+--extensionmark "MARK: - %t + %c"
+--categorymark "MARK: - %c"
+--markextensions always
+--marktypes always
+--organizetypes class,actor,struct,enum,extension
+--importgrouping testable-last
+--header \n  {file}\n  TukTuk\n\n  Copyright © 2024 Ozon. All rights reserved.\n
+
+--commas always
+--guardelse same-line
+--maxwidth 130
+--patternlet inline
+--ranges no-space
+--stripunusedargs closure-only
+
+--wrapparameters before-first
+--wraparguments before-first
+--wrapcollections before-first
+--wrapconditions preserve
+--wraptypealiases before-first
+
+
+# exclude files 
+
+--exclude **/*.generated.swift
+--exclude Subprojects/
+--exclude scripts/
+--exclude XcodeTemplates
+--exclude Tuist
+--exclude Tuist.swift
+--exclude Project.swift
+--exclude Demo/PinnedDependencies

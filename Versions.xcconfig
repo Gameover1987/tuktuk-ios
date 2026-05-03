@@ -1,0 +1,16 @@
+//
+//  Versions.xcconfig
+//  Bus Driver
+//
+//  Copyright © 2024 OZON. All rights reserved.
+// 
+
+// Configuration settings file format documentation can be found at:
+// https://help.apple.com/xcode/#/dev745c5c974
+OZ_LIB_NAME = TukTuk
+
+// Номер версии
+OZ_VERSION_NUMBER = 1.0.0
+
+// Номер сборки
+OZ_BUILD_NUMBER = 0

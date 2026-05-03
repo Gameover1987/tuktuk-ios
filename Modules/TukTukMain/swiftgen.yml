@@ -1,0 +1,33 @@
+#strings:
+#  inputs: ${TARGET_DIR}/Resources/Localization/ru.lproj
+#  outputs:
+#    templatePath: ${TEMPLATES_DIR}/strings/structured-swift5.stencil
+#    output: ${DERIVED_DATA_DIR}/Strings.generated.swift
+#    params:
+#      publicAccess: true
+#      enumName: Localizable
+input_dir: Sources/TukTukMain/Resources/
+output_dir: ${DERIVED_SOURCES_DIR}
+
+#xcassets:
+#  inputs:
+#    - Assets.xcassets
+#  outputs:
+#    ##templateName: swift5
+#    templatePath: SwiftGen/assets.stencil
+#    output: Assets+Generated.swift
+#    params:
+#        publicAccess: true
+#        enumName: CoreAsset
+
+strings:
+  - inputs: Strings/ru.lproj
+    filter: .+\.strings*
+    outputs:
+    - templatePath: SwiftGen/structured-swift5.stencil
+      params:
+        publicAccess: false
+        enumName: Strings
+        noComments: 1
+      output: Strings+Generated.swift
+

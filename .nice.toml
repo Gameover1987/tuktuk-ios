@@ -1,0 +1,8 @@
+[tools]
+
+swiftlint = "0.58.2"
+swiftgen = "6.6.3"
+swiftformat = "0.51.4"
+needle = "0.23.0"
+tuist = "4.21.1"
+swift-tools = "0.0.7"

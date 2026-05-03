@@ -1,0 +1,170 @@
+parent_config: https://gitlab.ozon.ru/ios_common/swift_code_style/-/raw/master/.swiftlint.yml
+
+opt_in_rules:
+  - prohibited_super_call
+  - empty_count
+  - empty_string
+  - explicit_init
+  - operator_usage_whitespace
+  - array_init
+  - block_based_kvo
+  - closure_spacing
+  - vertical_whitespace_closing_braces
+  - vertical_whitespace_opening_braces
+  - vertical_parameter_alignment_on_call
+  - collection_alignment
+  - attributes
+  - xct_specific_matcher
+  - unowned_variable_capture
+  - unavailable_function
+  - toggle_bool
+  - switch_case_on_newline
+  - multiline_parameters
+  - multiline_literal_brackets
+  - multiline_function_chains
+  - force_unwrapping
+  - closure_body_length
+  - shorthand_optional_binding
+
+included:
+  - Modules/
+  - Demo/
+
+excluded:
+  - "**/*.generated.swift"
+  - "**/Needle+Generated.swift"
+  - "**/Tests/"
+  - "scripts/ImageLinter.swift"
+  - "scripts/Localinter.swift"
+  - XcodeTemplates
+  - Tuist
+  - Tuist.swift
+  - Project.swift
+  - Demo/PinnedDependencies
+
+analyzer_rules:
+  - unused_import
+  - unused_declaration
+
+force_try:
+  severity: warning
+
+line_length:
+  warning: 130
+  error: 150
+  ignores_comments: true
+
+closure_body_length:
+  warning: 60
+  error: 120
+
+type_body_length:
+  warning: 200
+  error: 350
+
+file_length:
+  warning: 500
+  error: 1200
+
+type_name:
+  min_length: 3
+  max_length: 65
+  excluded:
+    - iPhone
+    - strings
+    - keys
+    - UI
+  allowed_symbols: ["_"]
+
+identifier_name:
+  min_length: 3
+  max_length: 65
+  excluded:
+    - ok
+    - id
+    - url
+    - URL
+    - vc
+    - from
+    - to
+    - up
+    - down
+    - a4
+    - x
+    - y
+    - z
+    - at
+    - r
+
+nesting:
+  type_level:
+    warning: 3
+    error: 3
+
+cyclomatic_complexity:
+  ignores_case_statements: true
+  
+reporter: "xcode"
+
+custom_rules:
+  vertical_whitespace_before_mark:
+    regex: '[A-Za-z0-9а-яА-ЯёЁ\/]\n([ \t]*)\/\/[\s*]MARK'
+    name: "Vertical Whitespace before MARK"
+    message: "Include vertical whitespace (empty line) before MARK."
+
+  vertical_whitespace_after_mark:
+    included: ".*\\.swift"
+    regex: '\/\/[\s*]MARK[^\n\r]*\n[ \t]*?[A-Za-z0-9а-яА-ЯёЁ\/]'
+    name: "Vertical Whitespace after MARK"
+    message: "Include vertical whitespace (empty line) after MARK."
+    severity: warning
+
+  wrong_mark_syntax:
+    included: ".*\\.swift"
+    regex: '\/\/[\s*]MARK:([^ ]|\s[^\-]| \-[^ ])'
+    name: "Wrong MARK syntax"
+    message: "Use MARK: - syntax"
+    severity: warning
+
+  wrong_letter:
+    included: ".*\\.swift"
+    regex: '[а-яА-Я][a-zA-Z]'
+    name: "Wrong russian or english letter"
+    message: "Replace latter to correct"
+    severity: warning
+
+  empty_line_after_guard:
+    name: "Empty Line After Guard"
+    regex: "(^ *guard[ a-zA-Z0-9=?.\\(\\),><!]*\\{[ a-zA-Z0-9=?.\\(\\),><!]*\\}\n *(?!(?:return|guard|\\}))\\S+)"
+    message: "There should be an empty line after a guard"
+    severity: warning
+    
+  invalid_iso_format:
+    name: "Invalid ISO format"
+    regex: '\.ISO8601Format\('
+    message: "Use DADateFormatter.rfc339 method with courier time zone"
+    severity: warning
+
+  design_system_icon_component:
+    name: "Design System Icon Component"
+    regex: 'OziIcon\('
+    message: "Use DAImage from components"
+    severity: warning
+    
+  using_native_async_image:
+    name: "Using native AsyncImage"
+    regex: 'AsyncImage\('
+    message: "Use DAImage from components"
+    severity: warning
+    
+  pikazon_lazy_image_component:
+    name: "Pikazon OZLazyImage component"
+    regex: 'OZLazyImage\('
+    message: "Use DAImage from components"
+    severity: warning
+    
+  invalid_default_value:
+    name: "Invalid default value component"
+    regex: '\.defaultValue'
+    message: "Use .bDefaultValue from utils"
+    severity: warning

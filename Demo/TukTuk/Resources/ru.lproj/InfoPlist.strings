@@ -1,0 +1,4 @@
+"NSLocationWhenInUseUsageDescription" = "Приложение Вози Ozon отслеживает передвижение по маршруту";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Приложение Вози Ozon отслеживает передвижение по маршруту";
+"NSCameraUsageDescription" = "Приложение Вози Ozon использует камеру для сканирования штрихкодов и прикрепления изображений к вашим отчётам";
+"NSFaceIDUsageDescription" = "Приложение Вози Ozon требует FaceID для простой аутентификации";
