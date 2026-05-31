@@ -1,0 +1,13 @@
+included:
+  - Tests/
+
+only_rules:
+  - custom_rules
+
+custom_rules:
+  disable_expectations_in_tests:
+    name: "disable_expectations_in_tests"
+    regex: 'XCTestCase(?![\s\S]*?notification)[\s\S]*?expectation'
+    capture_group: 0
+    message: "Expectations in tests are forbidden. Use async tests instead"
+    severity: warning

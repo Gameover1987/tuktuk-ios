@@ -6,6 +6,8 @@
 //
 
 import Foundation
+import NeedleFoundation
+import TukTukPersistence
 
 // MARK: - ITukTukMainContainer
 
@@ -15,14 +17,20 @@ public protocol ITukTukMainContainer {
 
 // MARK: - TukTukMainContainer
 
-public final class TukTukMainContainer: ITukTukMainContainer {
-    // MARK: - Init
+public final class TukTukMainContainer: BootstrapComponent {
+    var persistenceContainer: IPersistenceContainer {
+        shared { PersistenceContainer(parent: self) }
+    }
 
-    public init() {}
+    private var startupAssembly: IStartupAssembly {
+        shared { StartupAssembly(parent: self) }
+    }
+}
 
-    // MARK: - Functions
+// MARK: - ITukTukMainContainer
 
+extension TukTukMainContainer: ITukTukMainContainer {
     public func makeMainView() -> StartupView {
-        StartupView()
+        startupAssembly.makeMainView()
     }
 }

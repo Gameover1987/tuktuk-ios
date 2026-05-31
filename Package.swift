@@ -29,6 +29,7 @@ let package = Package(
         .target(
             name: "TukTukMain",
             dependencies: [
+                "TukTukPersistence",
                 .product(name: "NeedleFoundation", package: "needle"),
             ],
             path: "Modules/TukTukMain",
@@ -37,7 +38,28 @@ let package = Package(
                     name: "SwiftGenPlugin",
                     package: "SwiftGenPlugin"
                 ),
+                .plugin(
+                    name: "NeedleFoundation",
+                    package: "needle"
+                ),
             ]
+        ),
+
+        .target(
+            name: "TukTukUtils",
+            dependencies: [
+                // .product(name: "NeedleFoundation", package: "needle"),
+            ],
+            path: "Modules/TukTukUtils"
+        ),
+
+        .target(
+            name: "TukTukPersistence",
+            dependencies: [
+                "TukTukUtils",
+                // .product(name: "NeedleFoundation", package: "needle"),
+            ],
+            path: "Modules/TukTukPersistence"
         ),
     ]
 )

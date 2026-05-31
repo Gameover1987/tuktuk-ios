@@ -5,28 +5,24 @@
 //  Copyright © 2024 Ozon. All rights reserved.
 //
 
-// import NeedleFoundation
+import NeedleFoundation
 import SwiftUI
 import TukTukMain
 
 // MARK: - RootContainer
 
 @MainActor
-final class RootContainer /*: BootstrapComponent */ {
+final class RootContainer: BootstrapComponent {
     // MARK: - Computed Properties
 
-    // MARK: - Super App Configuration
-
-    // MARK: - Bus Driver Configuration
+    // MARK: - Tuk Tuk Configuration
 
     private var tukTukMainContainer: ITukTukMainContainer {
-//        shared { TukTukMainContainer() }
-        TukTukMainContainer()
+        shared { TukTukMainContainer() }
     }
 
     private var miniAppAssembly: MiniAppAssembly {
-        // shared { MiniAppAssembly(mainContainer: tukTukMainContainer) }
-        MiniAppAssembly(mainContainer: tukTukMainContainer)
+        shared { MiniAppAssembly(mainContainer: tukTukMainContainer) }
     }
 
     // MARK: - Content

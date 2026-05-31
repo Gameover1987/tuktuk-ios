@@ -1,4 +1,18 @@
-parent_config: https://gitlab.ozon.ru/ios_common/swift_code_style/-/raw/master/.swiftlint.yml
+disabled_rules:
+  - force_cast
+  - shorthand_operator
+  - identifier_name
+  - function_parameter_count
+  - cyclomatic_complexity
+  - todo
+  - weak_delegate
+  - multiple_closures_with_trailing_closure
+  - block_based_kvo
+  - for_where
+  - discarded_notification_center_observer
+  - inclusive_language
+  - void_function_in_ternary
+  - notification_center_detachment
 
 opt_in_rules:
   - prohibited_super_call
@@ -58,9 +72,16 @@ closure_body_length:
   warning: 60
   error: 120
 
+function_body_length:
+  warning: 250
+  error: 350
+
 type_body_length:
   warning: 200
   error: 350
+
+trailing_comma:
+  mandatory_comma: true
 
 file_length:
   warning: 500
@@ -76,33 +97,10 @@ type_name:
     - UI
   allowed_symbols: ["_"]
 
-identifier_name:
-  min_length: 3
-  max_length: 65
-  excluded:
-    - ok
-    - id
-    - url
-    - URL
-    - vc
-    - from
-    - to
-    - up
-    - down
-    - a4
-    - x
-    - y
-    - z
-    - at
-    - r
-
 nesting:
   type_level:
     warning: 3
     error: 3
-
-cyclomatic_complexity:
-  ignores_case_statements: true
   
 reporter: "xcode"
 
@@ -154,12 +152,6 @@ custom_rules:
   using_native_async_image:
     name: "Using native AsyncImage"
     regex: 'AsyncImage\('
-    message: "Use DAImage from components"
-    severity: warning
-    
-  pikazon_lazy_image_component:
-    name: "Pikazon OZLazyImage component"
-    regex: 'OZLazyImage\('
     message: "Use DAImage from components"
     severity: warning
     
